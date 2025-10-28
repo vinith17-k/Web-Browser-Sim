@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕸️ Web Browser Navigation Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-globe"></i> Web Browser Navigation Simulator</h1>
+            <div class="theme-toggle">
+                <button id="themeToggle" class="btn btn-secondary">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Navigation Toolbar -->
+            <div class="toolbar">
+                <div class="nav-buttons">
+                    <button id="backBtn" class="btn btn-nav" disabled>
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button id="forwardBtn" class="btn btn-nav" disabled>
+                        <i class="fas fa-arrow-right"></i> Forward
+                    </button>
+                    <button id="refreshBtn" class="btn btn-nav">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+
+                <div class="url-bar">
+                    <div class="url-input-container">
+                        <i class="fas fa-search url-icon"></i>
+                        <input type="text" id="urlInput" placeholder="Enter URL here..." class="url-input">
+                        <button id="visitBtn" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Visit
+                        </button>
+                    </div>
+                </div>
+
+                <button id="bookmarkBtn" class="btn btn-secondary">
+                    <i class="fas fa-star"></i> Bookmark
+                </button>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="loading-indicator">
+                    <div id="loadingSpinner" class="spinner hidden"></div>
+                </div>
+                <div id="statusText" class="status-text">Ready</div>
+            </div>
+
+            <!-- Current Page Display -->
+            <div class="current-page">
+                <div class="page-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span class="page-label">Current Page:</span>
+                    <span id="currentPageText" class="page-url">No pages visited yet.</span>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="content-area">
+                <!-- Bookmarks Panel -->
+                <div class="bookmarks-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-bookmark"></i> Bookmarks</h3>
+                    </div>
+                    <div id="bookmarksList" class="bookmarks-list">
+                        <div class="empty-state">
+                            <i class="fas fa-bookmark"></i>
+                            <p>No bookmarks yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Panel -->
+                <div class="history-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-history"></i> Navigation History</h3>
+                    </div>
+                    <div id="historyList" class="history-list">
+                        <div class="empty-state">
+                            <i class="fas fa-history"></i>
+                            <p>No pages visited yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p><i class="fas fa-code"></i> Developed by: Vinit, Haridas, Dharmraj — Roll No: 45</p>
+                <div class="shortcuts-info">
+                    <span><kbd>Ctrl+L</kbd> Focus URL</span>
+                    <span><kbd>Alt+←/→</kbd> Navigate</span>
+                    <span><kbd>F5</kbd> Refresh</span>
+                    <span><kbd>Ctrl+B</kbd> Bookmark</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <i class="fas fa-info-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
